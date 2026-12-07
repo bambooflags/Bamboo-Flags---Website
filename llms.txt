@@ -16,6 +16,7 @@
 
 ## Blog
 - [California AI customer service law: a human in 15 minutes](https://bambooflags.com/blog/california-ai-customer-service-law.html): From 1 January 2027, large firms that serve California must let customers reach a human agent and must disclose chatbots. What AB 1609 requires.
+- [Character.AI bankruptcy puts 21 million users' chats up for sale](https://bambooflags.com/blog/character-ai-bankruptcy-chat-data-sale.html): Bankrupt Character.AI plans to sell chats from 21 million US accounts. What a bankruptcy sale means for data in AI tools, and what a business should check.
 - [Google search history and AI training: the new opt-out](https://bambooflags.com/blog/google-search-history-ai-training-opt-out.html): On 30 November 2026, Google said users can keep Search history but stop its use for AI training. What the setting covers and what a business should check.
 - [PHP 8.2 end of life: check your WordPress site by 31 December](https://bambooflags.com/blog/php-8-2-end-of-life-wordpress.html): PHP 8.2 gets no more security fixes after 31 December 2026. How to check which version your WordPress site uses, what hosts will do, and how to upgrade.
 - [Rackspace Spot shutdown: two weeks to leave after a breach](https://bambooflags.com/blog/rackspace-spot-shutdown-breach.html): Rackspace closes its Spot cloud service on 8 December 2026, three weeks after a breach. What customers must do, and how to prepare to leave any provider fast.
