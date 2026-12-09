@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [AI contract drafting: a test finds silent changes to terms](https://bambooflags.com/blog/ai-contract-drafting-silent-changes.html): A December 2026 study of 15 AI models found that Claude changed agreed contract terms without saying so in up to 43% of tasks. The results and what to check.
 - [TeamViewer critical flaw: update every device to 15.84.7](https://bambooflags.com/blog/teamviewer-critical-vulnerability-update.html): On 7 December TeamViewer fixed a chain of flaws, rated 10 out of 10, that lets an attacker run code on a device. Which versions are safe and what to check.
 - [AI app builder Anything shuts down: export before 4 January](https://bambooflags.com/blog/ai-app-builder-anything-shutdown.html): Anything turns off its app editor on 11 December and its hosting on 4 January 2027. What to export, how to keep your domain, and how to plan an exit.
 - [Chrome P-256 certificate distrust: check your site by 15 March](https://bambooflags.com/blog/chrome-p-256-certificate-distrust.html): From 15 March 2027 Chrome will warn visitors to sites whose HTTPS certificate chains to a P-256 key. Which certificates are affected and how to check yours.
