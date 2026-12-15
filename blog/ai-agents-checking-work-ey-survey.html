@@ -4,14 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#161826">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q69WG47KQK"></script>
+    <!-- Consent Mode v2 (basic): everything denied by default. gtag.js is only
+         requested after the visitor says yes to analytics (js/consent.js). -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-Q69WG47KQK');
+        gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+        (function () {
+            var ID = 'G-Q69WG47KQK', KEY = 'bambooflags-consent', VERSION = 1, MAX_AGE = 365 * 24 * 3600 * 1000;
+            // Stored choice, or null when there is none, it is older than 12 months or from an older version.
+            function read() {
+                try {
+                    var c = JSON.parse(localStorage.getItem(KEY));
+                    if (c && c.v >= VERSION && typeof c.ts === 'number' && Date.now() - c.ts < MAX_AGE) return c;
+                } catch (e) { /* storage blocked or bad JSON */ }
+                return null;
+            }
+            function write(analytics) {
+                var c = { v: VERSION, analytics: !!analytics, ts: Date.now() };
+                try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* storage blocked */ }
+                return c;
+            }
+            function loadGa() {
+                if (window.bfGaLoaded) return;
+                window.bfGaLoaded = true;
+                gtag('consent', 'update', {analytics_storage: 'granted'});
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', ID);
+            }
+            window.bfConsent = { id: ID, key: KEY, read: read, write: write, loadGa: loadGa };
+            var c = read();
+            if (c && c.analytics) loadGa();
+        })();
     </script>
+
     <title>AI agents at work: checking their output costs time, EY finds — Bamboo Flags</title>
     <meta name="description" content="EY's 2026 study of 21,500 employees: 75% of the most confident AI users say overseeing AI agents takes more effort than doing the work. What to change.">
         <!-- Open Graph -->
@@ -108,8 +138,8 @@
             <a href="../index.html#approach" class="nav-link">Approach</a>
             <a href="../blog.html" class="nav-link" aria-current="page">Blog</a>
             <a href="../about.html" class="nav-link" >About</a>
-            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="../blog.html" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s51"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t51"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s51)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t51)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="../de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="../it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
-            <a href="../index.html#book" class="btn btn-primary">Book a free call</a>
+            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="../blog.html" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s55"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t55"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s55)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t55)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="../de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="../it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
+            <a href="../index.html#book" class="btn btn-primary" data-track="cta" data-track-label="book_call" data-track-location="header">Book a free call</a>
         </nav>
 
         <!-- Mobile toggle (<900px) -->
@@ -127,8 +157,8 @@
         <a href="../blog.html" class="py-3 text-[17px] text-ink no-underline" aria-current="page">Blog</a>
         <a href="../about.html" class="py-3 text-[17px] text-ink no-underline" >About</a>
         <div class="my-2.5 h-px bg-line"></div>
-        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="../blog.html" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s52"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t52"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s52)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t52)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="../de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
-        <a href="../index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full">Book a free 45-minute call</a>
+        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="../blog.html" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s56"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t56"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s56)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t56)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="../de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
+        <a href="../index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full" data-track="cta" data-track-label="book_call" data-track-location="mobile_menu">Book a free 45-minute call</a>
     </nav>
 
     <div class="rule-fade"></div>
@@ -140,14 +170,14 @@
 
 <main id="main">
 <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
-<article class="mx-auto max-w-page px-gutter pb-[clamp(56px,8vw,96px)] pt-[clamp(32px,5vw,56px)]">
+<article data-article="ai-agents-checking-work-ey-survey" class="mx-auto max-w-page px-gutter pb-[clamp(56px,8vw,96px)] pt-[clamp(32px,5vw,56px)]">
     <header class="mx-auto flex max-w-measure flex-col gap-[18px] border-b border-line pb-[clamp(28px,4vw,40px)]">
         <nav aria-label="Breadcrumb" class="flex gap-2 text-meta text-ink-subtle"><a href="../blog.html" class="text-ink-muted no-underline hover:text-accent-ink">Blog</a><span aria-hidden="true">/</span><span>AI</span></nav>
         <h1 class="m-0 text-[clamp(34px,5vw,56px)] font-medium leading-[1.08] tracking-[-0.03em]">AI agents at work: checking their output costs time, EY finds</h1>
         <p class="m-0 text-[clamp(18px,1.8vw,21px)] leading-[1.5] text-ink-muted">EY's 2026 study of 21,500 employees: 75% of the most confident AI users say overseeing AI agents takes more effort than doing the work. What to change.</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-ink-subtle"><span>Bamboo Flags</span><time datetime="2026-12-11">11 Dec 2026</time><span>3 min read</span></div>
     </header>
-    <div class="prose-bf mx-auto max-w-measure pt-[clamp(28px,4vw,40px)]">
+    <div data-article-body class="prose-bf mx-auto max-w-measure pt-[clamp(28px,4vw,40px)]">
 <p>On 9 December 2026, the consultancy EY published its <a href="https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey" target="_blank" rel="noopener">2026 Work Reimagined study</a>. It asked 21,500 employees in more than 70 countries and 19 sectors how they use AI at work. One result applies to any business that gives tasks to AI agents: many staff say that checking an agent&#39;s work takes more effort than doing the task themselves.</p>
 <p>The study says that adoption is almost complete, but most companies have not changed how the work is done. For a small business, this means an AI agent can add work instead of saving it.</p>
 <h2>Most staff use AI, few saw their work redesigned</h2>
@@ -192,7 +222,7 @@
             <h2 id="h-cta" class="m-0 text-[clamp(28px,3.6vw,44px)] font-medium leading-[1.08] tracking-[-0.025em] text-[#e9e9ed]">Found something worth fixing?</h2>
             <p class="m-0 max-w-[34em] text-body text-[#e4e7f5]">Bring it to a free 45-minute call.</p>
         </div>
-        <a href="../index.html#book" class="btn btn-band">Book a free 45-minute call</a>
+        <a href="../index.html#book" class="btn btn-band" data-track="cta" data-track-label="book_call" data-track-location="cta_band">Book a free 45-minute call</a>
     </div>
 </section>
 
@@ -200,8 +230,8 @@
 <section aria-labelledby="h-more" class="mx-auto max-w-page px-gutter pt-[clamp(48px,7vw,80px)]">
     <h2 id="h-more" class="label-caps m-0 mb-2 font-normal text-ink-subtle">More from the blog</h2>
     <div class="grid grid-cols-1 gap-x-8 min-[760px]:grid-cols-2">
-        <a href="ai-contract-drafting-silent-changes.html" class="flex flex-col gap-1.5 border-t border-line py-5 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe]"><span class="text-meta text-ink-subtle">AI · 4 min read</span><span class="text-[20px] font-medium leading-[1.3] tracking-[-0.01em]">AI contract drafting: a test finds silent changes to terms</span></a>
-        <a href="california-ai-customer-service-law.html" class="flex flex-col gap-1.5 border-t border-line py-5 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe]"><span class="text-meta text-ink-subtle">AI · 4 min read</span><span class="text-[20px] font-medium leading-[1.3] tracking-[-0.01em]">California AI customer service law: a human in 15 minutes</span></a></div>
+        <a href="ai-contract-drafting-silent-changes.html" data-select="related_article" data-select-id="ai-contract-drafting-silent-changes" class="flex flex-col gap-1.5 border-t border-line py-5 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe]"><span class="text-meta text-ink-subtle">AI · 4 min read</span><span class="text-[20px] font-medium leading-[1.3] tracking-[-0.01em]">AI contract drafting: a test finds silent changes to terms</span></a>
+        <a href="california-ai-customer-service-law.html" data-select="related_article" data-select-id="california-ai-customer-service-law" class="flex flex-col gap-1.5 border-t border-line py-5 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe]"><span class="text-meta text-ink-subtle">AI · 4 min read</span><span class="text-[20px] font-medium leading-[1.3] tracking-[-0.01em]">California AI customer service law: a human in 15 minutes</span></a></div>
 </section>
 
 </main>
@@ -233,10 +263,38 @@
     <div class="rule-fade"></div>
     <div class="flex flex-wrap justify-between gap-3 text-meta text-ink-subtle">
         <span>© 2026 Bamboo Flags</span>
+        <span class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="../privacy.html" class="text-ink-subtle no-underline hover:text-accent-ink">Privacy policy</a>
+            <a href="../privacy.html#cookies" class="text-ink-subtle no-underline hover:text-accent-ink" data-consent-reset>Cookie preferences</a>
+        </span>
     </div>
 </footer>
 
 
+<div id="bf-consent" class="consent" role="dialog" aria-modal="false" aria-labelledby="bf-consent-title" aria-describedby="bf-consent-text" tabindex="-1" hidden data-consent>
+    <h2 id="bf-consent-title" class="consent-title">Cookies and visit statistics</h2>
+    <p id="bf-consent-text" class="consent-text">With your consent we measure anonymous visit statistics with Google Analytics, to see which pages help. Nothing is measured without a yes. Details in our <a class="link-bf" href="../privacy.html">privacy policy</a>.</p>
+    <div id="bf-consent-prefs" class="consent-prefs" hidden data-consent-prefs>
+        <div class="consent-row">
+            <span class="consent-row-label"><span id="bf-consent-nec" class="consent-row-title">Necessary</span><span class="consent-row-text">Always on. Stores only this cookie choice, in your browser.</span></span>
+            <input type="checkbox" role="switch" class="consent-switch" checked disabled aria-checked="true" aria-labelledby="bf-consent-nec">
+        </div>
+        <div class="consent-row">
+            <label for="bf-consent-analytics" class="consent-row-label"><span class="consent-row-title">Analytics</span><span class="consent-row-text">Google Analytics, anonymous visit statistics.</span></label>
+            <input id="bf-consent-analytics" type="checkbox" role="switch" class="consent-switch" aria-checked="false" data-consent-analytics>
+        </div>
+    </div>
+    <div class="consent-actions">
+        <button type="button" class="btn btn-primary consent-btn" hidden data-consent-save>Save choices</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-accept>Accept all</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-reject>Reject non-essential</button>
+        <button type="button" class="btn btn-primary consent-btn" aria-expanded="false" aria-controls="bf-consent-prefs" data-consent-manage>Manage preferences</button>
+    </div>
+</div>
+
+
+<script src="../js/consent.js" defer></script>
+<script src="../js/track.js" defer></script>
 <script src="../js/site.js" defer></script>
 
 </body>

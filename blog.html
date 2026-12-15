@@ -4,14 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#161826">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q69WG47KQK"></script>
+    <!-- Consent Mode v2 (basic): everything denied by default. gtag.js is only
+         requested after the visitor says yes to analytics (js/consent.js). -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-Q69WG47KQK');
+        gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+        (function () {
+            var ID = 'G-Q69WG47KQK', KEY = 'bambooflags-consent', VERSION = 1, MAX_AGE = 365 * 24 * 3600 * 1000;
+            // Stored choice, or null when there is none, it is older than 12 months or from an older version.
+            function read() {
+                try {
+                    var c = JSON.parse(localStorage.getItem(KEY));
+                    if (c && c.v >= VERSION && typeof c.ts === 'number' && Date.now() - c.ts < MAX_AGE) return c;
+                } catch (e) { /* storage blocked or bad JSON */ }
+                return null;
+            }
+            function write(analytics) {
+                var c = { v: VERSION, analytics: !!analytics, ts: Date.now() };
+                try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* storage blocked */ }
+                return c;
+            }
+            function loadGa() {
+                if (window.bfGaLoaded) return;
+                window.bfGaLoaded = true;
+                gtag('consent', 'update', {analytics_storage: 'granted'});
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', ID);
+            }
+            window.bfConsent = { id: ID, key: KEY, read: read, write: write, loadGa: loadGa };
+            var c = read();
+            if (c && c.analytics) loadGa();
+        })();
     </script>
+
     <title>Blog — Bamboo Flags</title>
     <meta name="description" content="Short posts on automation and AI for business owners: one point each, and what to do this week.">
         <!-- Open Graph -->
@@ -111,8 +141,8 @@
             <a href="index.html#approach" class="nav-link">Approach</a>
             <a href="blog.html" class="nav-link" aria-current="page">Blog</a>
             <a href="about.html" class="nav-link" >About</a>
-            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="blog.html" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s157"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t157"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s157)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t157)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
-            <a href="index.html#book" class="btn btn-primary">Book a free call</a>
+            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="blog.html" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s161"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t161"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s161)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t161)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
+            <a href="index.html#book" class="btn btn-primary" data-track="cta" data-track-label="book_call" data-track-location="header">Book a free call</a>
         </nav>
 
         <!-- Mobile toggle (<900px) -->
@@ -130,8 +160,8 @@
         <a href="blog.html" class="py-3 text-[17px] text-ink no-underline" aria-current="page">Blog</a>
         <a href="about.html" class="py-3 text-[17px] text-ink no-underline" >About</a>
         <div class="my-2.5 h-px bg-line"></div>
-        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="blog.html" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s158"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t158"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s158)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t158)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
-        <a href="index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full">Book a free 45-minute call</a>
+        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="blog.html" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s162"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t162"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s162)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t162)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
+        <a href="index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full" data-track="cta" data-track-label="book_call" data-track-location="mobile_menu">Book a free 45-minute call</a>
     </nav>
 
     <div class="rule-fade"></div>
@@ -151,7 +181,7 @@
 
     <section aria-labelledby="h-latest" class="pb-[clamp(40px,6vw,64px)]">
         <h2 id="h-latest" class="label-caps m-0 mb-3.5 font-normal text-ink-subtle">Latest</h2>
-        <a href="blog/microsoft-365-outage-alerts-december.html" hreflang="en" class="fill-featured flex flex-wrap gap-x-[clamp(32px,5vw,72px)] gap-y-6 rounded-lg border border-accent-line p-[clamp(24px,3vw,36px)] text-ink no-underline transition-colors duration-200 hover:border-accent">
+        <a href="blog/microsoft-365-outage-alerts-december.html" hreflang="en" data-select="article" data-select-id="microsoft-365-outage-alerts-december" class="fill-featured flex flex-wrap gap-x-[clamp(32px,5vw,72px)] gap-y-6 rounded-lg border border-accent-line p-[clamp(24px,3vw,36px)] text-ink no-underline transition-colors duration-200 hover:border-accent">
             <span class="flex flex-[3_1_420px] flex-col gap-3.5">
                 <span class="flex flex-wrap items-center gap-2.5"><span class="tag tag-accent">Web</span><span class="text-meta text-ink-subtle">15 Dec 2026 · 4 min read</span></span>
                 <span lang="en" class="text-[clamp(26px,3.2vw,40px)] font-medium leading-[1.12] tracking-[-0.025em]">Microsoft 365 outages in December: set up alerts and a fallback</span>
@@ -166,389 +196,389 @@
     <section aria-labelledby="h-all">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-2">
             <h2 id="h-all" class="label-caps m-0 font-normal text-ink-subtle">All posts</h2>
-            <div role="group" aria-label="Filter by topic" class="flex flex-wrap gap-1.5" data-topic-filters><button type="button" class="pill" aria-pressed="true" data-topic-filter="All">All</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="Automation">Automation</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="AI">AI</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="Process">Process</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="Web">Web</button></div>
+            <div role="group" aria-label="Filter by topic" class="flex flex-wrap gap-1.5" data-topic-filters><button type="button" class="pill" aria-pressed="true" data-topic-filter="All" data-select="topic" data-select-id="All">All</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="Automation" data-select="topic" data-select-id="Automation">Automation</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="AI" data-select="topic" data-select-id="AI">AI</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="Process" data-select="topic" data-select-id="Process">Process</button><button type="button" class="pill" aria-pressed="false" data-topic-filter="Web" data-select="topic" data-select-id="Web">Web</button></div>
         </div>
         <ol class="m-0 list-none p-0" data-post-list>
         <li data-topic="Web">
-            <a href="blog/microsoft-365-outage-alerts-december.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/microsoft-365-outage-alerts-december.html" hreflang="en" data-select="article" data-select-id="microsoft-365-outage-alerts-december" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-15">15 Dec 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Microsoft 365 outages in December: set up alerts and a fallback</span><span class="text-small text-ink-muted">Microsoft had an 11-hour Azure outage on 13 December and a Microsoft 365 outage in Europe on 14 December. How to get the alerts and keep working next time.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/whatsapp-scam-alert.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/whatsapp-scam-alert.html" hreflang="en" data-select="article" data-select-id="whatsapp-scam-alert" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-14">14 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">WhatsApp Scam Alert: what it checks and how to turn it on</span><span class="text-small text-ink-muted">WhatsApp started to roll out Scam Alert on 8 December 2026. It checks messages from unknown senders on the phone. What it does, its limits, what to set up.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/ai-agents-checking-work-ey-survey.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-agents-checking-work-ey-survey.html" hreflang="en" data-select="article" data-select-id="ai-agents-checking-work-ey-survey" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-11">11 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI agents at work: checking their output costs time, EY finds</span><span class="text-small text-ink-muted">EY's 2026 study of 21,500 employees: 75% of the most confident AI users say overseeing AI agents takes more effort than doing the work. What to change.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/ai-contract-drafting-silent-changes.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-contract-drafting-silent-changes.html" hreflang="en" data-select="article" data-select-id="ai-contract-drafting-silent-changes" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-09">9 Dec 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI contract drafting: a test finds silent changes to terms</span><span class="text-small text-ink-muted">A December 2026 study of 15 AI models found that Claude changed agreed contract terms without saying so in up to 43% of tasks. The results and what to check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/teamviewer-critical-vulnerability-update.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/teamviewer-critical-vulnerability-update.html" hreflang="en" data-select="article" data-select-id="teamviewer-critical-vulnerability-update" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-08">8 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">TeamViewer critical flaw: update every device to 15.84.7</span><span class="text-small text-ink-muted">On 7 December TeamViewer fixed a chain of flaws, rated 10 out of 10, that lets an attacker run code on a device. Which versions are safe and what to check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/ai-app-builder-anything-shutdown.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-app-builder-anything-shutdown.html" hreflang="en" data-select="article" data-select-id="ai-app-builder-anything-shutdown" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-07">7 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI app builder Anything shuts down: export before 4 January</span><span class="text-small text-ink-muted">Anything turns off its app editor on 11 December and its hosting on 4 January 2027. What to export, how to keep your domain, and how to plan an exit.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/chrome-p-256-certificate-distrust.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/chrome-p-256-certificate-distrust.html" hreflang="en" data-select="article" data-select-id="chrome-p-256-certificate-distrust" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-06">6 Dec 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Chrome P-256 certificate distrust: check your site by 15 March</span><span class="text-small text-ink-muted">From 15 March 2027 Chrome will warn visitors to sites whose HTTPS certificate chains to a P-256 key. Which certificates are affected and how to check yours.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/california-ai-customer-service-law.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/california-ai-customer-service-law.html" hreflang="en" data-select="article" data-select-id="california-ai-customer-service-law" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-05">5 Dec 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">California AI customer service law: a human in 15 minutes</span><span class="text-small text-ink-muted">From 1 January 2027, large firms that serve California must let customers reach a human agent and must disclose chatbots. What AB 1609 requires.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/post-quantum-encryption-nsa-warning.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/post-quantum-encryption-nsa-warning.html" hreflang="en" data-select="article" data-select-id="post-quantum-encryption-nsa-warning" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-04">4 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Post-quantum encryption: NSA and big tech say move now</span><span class="text-small text-ink-muted">On 2 December 2026 the NSA, CISA and nine tech companies urged a faster move to post-quantum encryption. What is known, and what a small business can check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/copilot-business-without-microsoft-365.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/copilot-business-without-microsoft-365.html" hreflang="en" data-select="article" data-select-id="copilot-business-without-microsoft-365" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-03">3 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Copilot without Microsoft 365: what the standalone plan includes</span><span class="text-small text-ink-muted">Since 1 December 2026, Microsoft sells Copilot Business without a Microsoft 365 subscription. What you get, what stays locked, and what to check before you buy.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/character-ai-bankruptcy-chat-data-sale.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/character-ai-bankruptcy-chat-data-sale.html" hreflang="en" data-select="article" data-select-id="character-ai-bankruptcy-chat-data-sale" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-02">2 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Character.AI bankruptcy puts 21 million users' chats up for sale</span><span class="text-small text-ink-muted">Bankrupt Character.AI plans to sell chats from 21 million US accounts. What a bankruptcy sale means for data in AI tools, and what a business should check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/google-search-history-ai-training-opt-out.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/google-search-history-ai-training-opt-out.html" hreflang="en" data-select="article" data-select-id="google-search-history-ai-training-opt-out" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-12-01">1 Dec 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Google search history and AI training: the new opt-out</span><span class="text-small text-ink-muted">On 30 November 2026, Google said users can keep Search history but stop its use for AI training. What the setting covers and what a business should check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/php-8-2-end-of-life-wordpress.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/php-8-2-end-of-life-wordpress.html" hreflang="en" data-select="article" data-select-id="php-8-2-end-of-life-wordpress" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-29">29 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">PHP 8.2 end of life: check your WordPress site by 31 December</span><span class="text-small text-ink-muted">PHP 8.2 gets no more security fixes after 31 December 2026. How to check which version your WordPress site uses, what hosts will do, and how to upgrade.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/rackspace-spot-shutdown-breach.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/rackspace-spot-shutdown-breach.html" hreflang="en" data-select="article" data-select-id="rackspace-spot-shutdown-breach" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-28">28 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Rackspace Spot shutdown: two weeks to leave after a breach</span><span class="text-small text-ink-muted">Rackspace closes its Spot cloud service on 8 December 2026, three weeks after a breach. What customers must do, and how to prepare to leave any provider fast.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/1password-breach-november-2026.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/1password-breach-november-2026.html" hreflang="en" data-select="article" data-select-id="1password-breach-november-2026" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-27">27 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">1Password breach: customer emails taken, vaults not accessed</span><span class="text-small text-ink-muted">Attackers took 1Password source code and customer names and emails in November 2026. Vaults were not accessed. What changes for a business that uses 1Password.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/cleverbridge-breach-card-cvv.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/cleverbridge-breach-card-cvv.html" hreflang="en" data-select="article" data-select-id="cleverbridge-breach-card-cvv" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-25">25 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Cleverbridge breach: card numbers and CVV codes stolen</span><span class="text-small text-ink-muted">Cleverbridge, which sells software for Red Hat, Veeam and others, says attackers copied card data, CVV codes included. What to check as a buyer and as a seller.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/ai-prompts-leaked-inference-providers.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-prompts-leaked-inference-providers.html" hreflang="en" data-select="article" data-select-id="ai-prompts-leaked-inference-providers" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-22">22 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI prompts leaked at three providers: what to keep out of them</span><span class="text-small text-ink-muted">A security test sent two million AI prompts with fake keys. Attackers breached three AI providers and used the keys. What to keep out of the prompts you send.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Automation">
-            <a href="blog/mailchimp-sold-bending-spoons.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/mailchimp-sold-bending-spoons.html" hreflang="en" data-select="article" data-select-id="mailchimp-sold-bending-spoons" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-21">21 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Mailchimp sold to Bending Spoons: what to check before 2027</span><span class="text-small text-ink-muted">On 19 November 2026, Intuit agreed to sell Mailchimp to Bending Spoons for $3.68 billion. What changes for your email list, and what to export and check now.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Automation</span></span>
             </a>
         </li>
         <li data-topic="Process">
-            <a href="blog/microsoft-to-do-retirement-planner.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/microsoft-to-do-retirement-planner.html" hreflang="en" data-select="article" data-select-id="microsoft-to-do-retirement-planner" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-20">20 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Microsoft To Do retires in June 2027: what to move and when</span><span class="text-small text-ink-muted">Microsoft To Do apps retire on 30 June 2027, and tasks will not move to Planner by themselves. What changes for work and personal accounts, and what to do.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Process</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/optimizely-hack-third-party-scripts.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/optimizely-hack-third-party-scripts.html" hreflang="en" data-select="article" data-select-id="optimizely-hack-third-party-scripts" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-19">19 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Optimizely hack: check the third-party scripts on your site</span><span class="text-small text-ink-muted">On 16 November 2026, attackers used Optimizely to put malware on the websites of 178 organisations. How to check the third-party scripts on your own site.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/gemini-chats-kept-two-months.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/gemini-chats-kept-two-months.html" hreflang="en" data-select="article" data-select-id="gemini-chats-kept-two-months" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-18">18 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Gemini keeps chats for two months, even with history off</span><span class="text-small text-ink-muted">On 16 November 2026, Google said Gemini will keep chats for about two months with history off, up from 72 hours. What changes and what your team should check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/fbi-artex-ai-hacking-tool.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/fbi-artex-ai-hacking-tool.html" hreflang="en" data-select="article" data-select-id="fbi-artex-ai-hacking-tool" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-17">17 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">ARTEX AI hacking tool: FBI says attacks take under 3 hours</span><span class="text-small text-ink-muted">On 13 November 2026, the FBI warned that ARTEX, an AI attack tool, took some intrusions to admin access in under three hours. What it targets and what to check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/old-bitly-links-hijacked.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/old-bitly-links-hijacked.html" hreflang="en" data-select="article" data-select-id="old-bitly-links-hijacked" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-16">16 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Old Bitly links hijacked: check the short links you published</span><span class="text-small text-ink-muted">On 15 November 2026, old Bitly links in Burger King and McDonald's posts sent readers to unrelated pages. How to check the short links your business uses.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/lovable-apps-exposed-data.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/lovable-apps-exposed-data.html" hreflang="en" data-select="article" data-select-id="lovable-apps-exposed-data" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-15">15 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Lovable apps exposed customer data: how to check yours</span><span class="text-small text-ink-muted">Researchers found 24,664 Lovable-built sites that sent database records to any visitor without a login. What was exposed and how to check your own app.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/microsoft-365-outage-sla-credit.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/microsoft-365-outage-sla-credit.html" hreflang="en" data-select="article" data-select-id="microsoft-365-outage-sla-credit" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-14">14 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Microsoft 365 outage: how to claim your SLA service credit</span><span class="text-small text-ink-muted">Microsoft 365 was down for more than 24 hours on 12 and 13 November 2026. Business plans can claim a service credit until 31 December. How to check and file.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/copilot-claude-default-9-december.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/copilot-claude-default-9-december.html" hreflang="en" data-select="article" data-select-id="copilot-claude-default-9-december" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-12">12 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Claude in Microsoft 365 Copilot: on by default from 9 December</span><span class="text-small text-ink-muted">From 9 December 2026, Microsoft turns on Anthropic's Claude models in Copilot for UK, EU and EFTA tenants that made no choice. What changes and what to check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/chatgpt-business-profiles.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/chatgpt-business-profiles.html" hreflang="en" data-select="article" data-select-id="chatgpt-business-profiles" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-11">11 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">ChatGPT business profiles: how to claim your listing</span><span class="text-small text-ink-muted">On 10 November 2026 OpenAI opened Business Hub, where a business can claim its ChatGPT profile for free. Who can claim, how to verify, what to check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/outlook-rejecting-email-without-dmarc.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/outlook-rejecting-email-without-dmarc.html" hreflang="en" data-select="article" data-select-id="outlook-rejecting-email-without-dmarc" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-09">9 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Outlook rejects email from domains without DMARC: what to check</span><span class="text-small text-ink-muted">Since 5 November 2026, Outlook.com rejects some email from domains without a DMARC record, also from small senders. How to check your domain and fix it.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/ai-agent-orders-uber-doordash.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-agent-orders-uber-doordash.html" hreflang="en" data-select="article" data-select-id="ai-agent-orders-uber-doordash" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-05">5 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI agent orders: Uber counted 4 rides in its busiest week</span><span class="text-small text-ink-muted">Uber and DoorDash reported how many orders AI agents placed: 4 rides and about 500 meals in a week, several hundred in total. What it means for your business.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Process">
-            <a href="blog/nist-small-business-cybersecurity-guide.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/nist-small-business-cybersecurity-guide.html" hreflang="en" data-select="article" data-select-id="nist-small-business-cybersecurity-guide" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-03">3 Nov 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">NIST small business cybersecurity guide: checks for AI tools</span><span class="text-small text-ink-muted">NIST published a free cybersecurity guide for businesses with no employees on 2 November 2026. It includes checks for AI tools. What it says and what to do.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Process</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/llmjacking-stolen-ai-api-keys.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/llmjacking-stolen-ai-api-keys.html" hreflang="en" data-select="article" data-select-id="llmjacking-stolen-ai-api-keys" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-02">2 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Stolen AI API keys: LLMjacking bills reach $100,000 a day</span><span class="text-small text-ink-muted">Google reports attackers who steal AI API keys and cloud logins, then resell the access. Bills passed $100,000 in one day. What happened and the checks to do.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/cursor-extension-backdoor.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/cursor-extension-backdoor.html" hreflang="en" data-select="article" data-select-id="cursor-extension-backdoor" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-11-01">1 Nov 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Cursor extension backdoor: checks for teams using AI code tools</span><span class="text-small text-ink-muted">A tampered Claude Code extension in the Cursor marketplace planted a backdoor on 29 October 2026. What it did, who is affected and the checks for your team.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/ai-training-opt-out-robots-txt.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-training-opt-out-robots-txt.html" hreflang="en" data-select="article" data-select-id="ai-training-opt-out-robots-txt" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-31">31 Oct 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI training opt-out: one robots.txt rule for four AI companies</span><span class="text-small text-ink-muted">Google, Microsoft, OpenAI and Anthropic plan to honor one robots.txt rule that blocks AI training. This article gives the rule, the dates and the checks to do.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/123-reg-data-breach.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/123-reg-data-breach.html" hreflang="en" data-select="article" data-select-id="123-reg-data-breach" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-30">30 Oct 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">123 Reg data breach: what the AI-driven attack means for you</span><span class="text-small text-ink-muted">123 Reg says an AI-driven attack read customer data on 18 September 2026. This page lists what was exposed, what is not known and the checks for your account.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/google-ai-mode-ads.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/google-ai-mode-ads.html" hreflang="en" data-select="article" data-select-id="google-ai-mode-ads" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-29">29 Oct 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Google AI Mode ads: what changes for small advertisers</span><span class="text-small text-ink-muted">On 28 October 2026 Google said ads in AI Mode will go outside the US. This article lists the facts, who is eligible, and the checks for your Google Ads account.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/ai-agents-bank-passwords.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-agents-bank-passwords.html" hreflang="en" data-select="article" data-select-id="ai-agents-bank-passwords" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-28">28 Oct 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI agents and bank passwords: what US banks said in October 2026</span><span class="text-small text-ink-muted">Bank of America, Chase and Schwab told customers not to give bank passwords to AI agents. This article lists what they said, who is liable, and what to check.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Automation">
-            <a href="blog/gpt-6-1-terra-computer-use.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/gpt-6-1-terra-computer-use.html" hreflang="en" data-select="article" data-select-id="gpt-6-1-terra-computer-use" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-27">27 Oct 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">GPT-6.1 Terra: OpenAI's cheaper model for computer use tasks</span><span class="text-small text-ink-muted">On 26 October 2026 OpenAI released GPT-6.1 Terra at $1 and $5 per million tokens. This article lists what it costs, what is not known and the checks to run.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Automation</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/php2shell-php-vulnerability.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/php2shell-php-vulnerability.html" hreflang="en" data-select="article" data-select-id="php2shell-php-vulnerability" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-26">26 Oct 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">PHP2Shell PHP vulnerability: what to check on your website</span><span class="text-small text-ink-muted">On 21 October 2026 PHP fixed two critical flaws that let attackers run code on web servers. This article lists the facts, who must patch, and the checks to do.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Automation">
-            <a href="blog/websites-blocking-ai-agents.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/websites-blocking-ai-agents.html" hreflang="en" data-select="article" data-select-id="websites-blocking-ai-agents" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-19">19 Oct 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Websites are blocking AI agents: what this means for your automations and your own site</span><span class="text-small text-ink-muted">Amazon, Delta, Yelp and two US banks block AI agents that act for users. This article lists who blocks agents and why, what is not known, and the checks to do on your automations and on your own website.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Automation</span></span>
             </a>
         </li>
         <li data-topic="Automation">
-            <a href="blog/which-task-to-automate-first.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/which-task-to-automate-first.html" hreflang="en" data-select="article" data-select-id="which-task-to-automate-first" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-14">14 Oct 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Which Task Should You Automate First? A 15-Minute Way to Decide</span><span class="text-small text-ink-muted">Most small teams have a dozen things they could automate and no idea where to start. Here is a simple scoring method to find the one that pays off first.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Automation</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/apple-full-disk-access-ai-agents.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/apple-full-disk-access-ai-agents.html" hreflang="en" data-select="article" data-select-id="apple-full-disk-access-ai-agents" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-05">5 Oct 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Apple will tighten Full Disk Access on the Mac: what the permission exposes and what to check</span><span class="text-small text-ink-muted">On 2 October 2026 Apple told developers that it will add controls to the macOS Full Disk Access permission because of AI agents. This article lists what Apple said, what the permission exposes, what is not known, and the checks to do on a work Mac.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/meta-muse-small-business-agent.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/meta-muse-small-business-agent.html" hreflang="en" data-select="article" data-select-id="meta-muse-small-business-agent" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-10-04">4 Oct 2026</time><span>2 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Meta Muse for Small Business: what it connects to and what it can change</span><span class="text-small text-ink-muted">Meta released an AI agent for small businesses on 29 September 2026. This article lists the connected tools, the stated functions, the limits of the evidence, and the checks to do before you connect your accounts.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Automation">
-            <a href="blog/ai-answers-your-customers-calls.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-answers-your-customers-calls.html" hreflang="en" data-select="article" data-select-id="ai-answers-your-customers-calls" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-09-25">25 Sep 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">AI now answers your customers' calls. Soon it will make them too.</span><span class="text-small text-ink-muted">Voice agents now resolve most routine calls at large companies, and Google is testing Gemini calling businesses for its users. What a business that runs on the phone should decide this week.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Automation</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/airbnb-ai-code-60-percent.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/airbnb-ai-code-60-percent.html" hreflang="en" data-select="article" data-select-id="airbnb-ai-code-60-percent" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-05-08">8 May 2026</time><span>2 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Airbnb's AI writes 60% of its code. The other 40% matters more.</span><span class="text-small text-ink-muted">Airbnb's CEO says AI generates 60% of new code and resolves 40% of support issues. What that means for a business running a software or support team, and four things to do this week.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/ai-cybersecurity-war.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-cybersecurity-war.html" hreflang="en" data-select="article" data-select-id="ai-cybersecurity-war" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-04-08">8 Apr 2026</time><span>6 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Your Business Is Already in an AI Cybersecurity War. Here's How to Not Lose It.</span><span class="text-small text-ink-muted">Anthropic just revealed an AI model that finds zero-days in every major operating system. Iran is disrupting US water and energy. Here's what business owners should do this week.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Process">
-            <a href="blog/saaspocalypse-is-already-here.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/saaspocalypse-is-already-here.html" hreflang="en" data-select="article" data-select-id="saaspocalypse-is-already-here" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-03-24">24 Mar 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">The SaaSpocalypse is already here</span><span class="text-small text-ink-muted">Datadog named it the SaaSpocalypse. VMware is losing half its customers. SAP missed its own cloud targets by €2 billion. Here's what it means for your SaaS stack.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Process</span></span>
             </a>
         </li>
         <li data-topic="Web">
-            <a href="blog/ai-legacy-code-audit.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/ai-legacy-code-audit.html" hreflang="en" data-select="article" data-select-id="ai-legacy-code-audit" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-03-09">9 Mar 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Your Legacy Code Has Vulnerabilities You've Never Found. AI Just Changed That.</span><span class="text-small text-ink-muted">AI can now audit legacy code — even 40-year-old assembly — faster and cheaper than traditional security engagements. Here's the practical workflow and what it means for your business.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Web</span></span>
             </a>
         </li>
         <li data-topic="Process">
-            <a href="blog/bootstrapped-popsockets-vc-alternative.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/bootstrapped-popsockets-vc-alternative.html" hreflang="en" data-select="article" data-select-id="bootstrapped-popsockets-vc-alternative" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-03-05">5 Mar 2026</time><span>5 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">290 million products, no VCs: what PopSockets gets right</span><span class="text-small text-ink-muted">PopSockets sold 290 million products across 115 countries with no institutional capital. Here's what the story actually reveals about when bootstrapping works — and when it doesn't.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Process</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/your-ai-vendor-is-now-a-brand-statement.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/your-ai-vendor-is-now-a-brand-statement.html" hreflang="en" data-select="article" data-select-id="your-ai-vendor-is-now-a-brand-statement" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-03-04">4 Mar 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Your AI vendor is now a brand statement</span><span class="text-small text-ink-muted">ChatGPT uninstalls surged 295% after OpenAI's Pentagon deal. Claude's downloads grew. Here's what the AI trust war means for your business.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/context-engineering-moat.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/context-engineering-moat.html" hreflang="en" data-select="article" data-select-id="context-engineering-moat" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-03-02">2 Mar 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Context is the moat: why your AI is only as good as what you feed it</span><span class="text-small text-ink-muted">Most AI tools underdeliver not because of the model, but because of poor context. Here's how to fix that — and why it's the only AI advantage that's actually hard to copy.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/block-cut-40-staff-stock-jumped-23.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/block-cut-40-staff-stock-jumped-23.html" hreflang="en" data-select="article" data-select-id="block-cut-40-staff-stock-jumped-23" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-02-27">27 Feb 2026</time><span>2 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Block Cut 40% of Its Staff and the Stock Jumped 23%. That's the Whole Story.</span><span class="text-small text-ink-muted">Jack Dorsey's AI-framed layoffs at Block triggered a 23% stock jump. What this reveals about the new corporate incentive structure every business leader needs to understand.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/audit-your-stack-before-ai-agents.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/audit-your-stack-before-ai-agents.html" hreflang="en" data-select="article" data-select-id="audit-your-stack-before-ai-agents" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-02-26">26 Feb 2026</time><span>3 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">How to audit your stack before AI agents start touching it</span><span class="text-small text-ink-muted">Before you connect your CRM, payment processor, or email to an AI agent, here's the four-step audit every business owner should run.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/enterprise-ai-adoption-gap.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/enterprise-ai-adoption-gap.html" hreflang="en" data-select="article" data-select-id="enterprise-ai-adoption-gap" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-02-25">25 Feb 2026</time><span>6 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">The AI Investment Boom Hasn't Reached Your Business Yet. That's the Opportunity</span><span class="text-small text-ink-muted">The OpenAI COO admitted AI hasn't penetrated enterprise processes. McKinsey puts active deployment at 22%. VCs poured $1.1B into AI chips in one day. Here's what that gap means for consultants and business owners who can bridge it.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
             </a>
         </li>
         <li data-topic="Automation">
-            <a href="blog/hello-world.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/hello-world.html" hreflang="en" data-select="article" data-select-id="hello-world" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-02-24">24 Feb 2026</time><span>1 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">Hello World</span><span class="text-small text-ink-muted">Our first blog post. A quick introduction to what we'll be sharing here.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">Automation</span></span>
             </a>
         </li>
         <li data-topic="AI">
-            <a href="blog/anthropic-paradox.html" hreflang="en" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
+            <a href="blog/anthropic-paradox.html" hreflang="en" data-select="article" data-select-id="anthropic-paradox" class="grid grid-cols-1 gap-x-8 gap-y-2 border-t border-line py-6 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe] min-[760px]:grid-cols-[160px_minmax(0,1fr)_120px]">
                 <span class="flex flex-row gap-x-3 gap-y-1 text-meta text-ink-subtle min-[760px]:flex-col"><time datetime="2026-02-23">23 Feb 2026</time><span>4 min read</span></span>
                 <span lang="en" class="flex max-w-[44em] flex-col gap-2"><span class="text-[clamp(19px,2vw,23px)] font-medium leading-[1.3] tracking-[-0.012em]">The Anthropic Paradox: Their AI makes you worse at coding, and that's why they need you to keep using it</span><span class="text-small text-ink-muted">Anthropic published data showing AI assistance reduces developer skill mastery by 17%. That's not a bug in their product. It's the business model.</span></span>
                 <span class="self-start"><span class="tag tag-neutral">AI</span></span>
@@ -588,10 +618,38 @@
     <div class="rule-fade"></div>
     <div class="flex flex-wrap justify-between gap-3 text-meta text-ink-subtle">
         <span>© 2026 Bamboo Flags</span>
+        <span class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="privacy.html" class="text-ink-subtle no-underline hover:text-accent-ink">Privacy policy</a>
+            <a href="privacy.html#cookies" class="text-ink-subtle no-underline hover:text-accent-ink" data-consent-reset>Cookie preferences</a>
+        </span>
     </div>
 </footer>
 
 
+<div id="bf-consent" class="consent" role="dialog" aria-modal="false" aria-labelledby="bf-consent-title" aria-describedby="bf-consent-text" tabindex="-1" hidden data-consent>
+    <h2 id="bf-consent-title" class="consent-title">Cookies and visit statistics</h2>
+    <p id="bf-consent-text" class="consent-text">With your consent we measure anonymous visit statistics with Google Analytics, to see which pages help. Nothing is measured without a yes. Details in our <a class="link-bf" href="privacy.html">privacy policy</a>.</p>
+    <div id="bf-consent-prefs" class="consent-prefs" hidden data-consent-prefs>
+        <div class="consent-row">
+            <span class="consent-row-label"><span id="bf-consent-nec" class="consent-row-title">Necessary</span><span class="consent-row-text">Always on. Stores only this cookie choice, in your browser.</span></span>
+            <input type="checkbox" role="switch" class="consent-switch" checked disabled aria-checked="true" aria-labelledby="bf-consent-nec">
+        </div>
+        <div class="consent-row">
+            <label for="bf-consent-analytics" class="consent-row-label"><span class="consent-row-title">Analytics</span><span class="consent-row-text">Google Analytics, anonymous visit statistics.</span></label>
+            <input id="bf-consent-analytics" type="checkbox" role="switch" class="consent-switch" aria-checked="false" data-consent-analytics>
+        </div>
+    </div>
+    <div class="consent-actions">
+        <button type="button" class="btn btn-primary consent-btn" hidden data-consent-save>Save choices</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-accept>Accept all</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-reject>Reject non-essential</button>
+        <button type="button" class="btn btn-primary consent-btn" aria-expanded="false" aria-controls="bf-consent-prefs" data-consent-manage>Manage preferences</button>
+    </div>
+</div>
+
+
+<script src="js/consent.js" defer></script>
+<script src="js/track.js" defer></script>
 <script src="js/site.js" defer></script>
 
 </body>

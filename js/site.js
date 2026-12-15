@@ -199,7 +199,11 @@
       fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (res) { return res.json().then(function (json) { return res.ok && json.success; }); })
         .then(function (ok) {
-          if (ok) { showSuccess(); return; }
+          if (ok) {
+            if (window.bfTrack) window.bfTrack('contact_click', { contact_method: 'form' });
+            showSuccess();
+            return;
+          }
           throw new Error('submit failed');
         })
         .catch(function () {
@@ -214,7 +218,7 @@
   // visitor's language instead of the English pages.
   var LANG_KEY = 'bf-lang';
   var SITE_PAGE = /^\/([a-z0-9-]+\.html)?$/;
-  var ENGLISH_ONLY = /^\/(privacy|terms)\.html$/;
+  var ENGLISH_ONLY = /^\/terms\.html$/;
 
   function initLanguage() {
     document.addEventListener('click', function (e) {

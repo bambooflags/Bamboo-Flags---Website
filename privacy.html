@@ -4,14 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#161826">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q69WG47KQK"></script>
+    <!-- Consent Mode v2 (basic): everything denied by default. gtag.js is only
+         requested after the visitor says yes to analytics (js/consent.js). -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-Q69WG47KQK');
+        gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+        (function () {
+            var ID = 'G-Q69WG47KQK', KEY = 'bambooflags-consent', VERSION = 1, MAX_AGE = 365 * 24 * 3600 * 1000;
+            // Stored choice, or null when there is none, it is older than 12 months or from an older version.
+            function read() {
+                try {
+                    var c = JSON.parse(localStorage.getItem(KEY));
+                    if (c && c.v >= VERSION && typeof c.ts === 'number' && Date.now() - c.ts < MAX_AGE) return c;
+                } catch (e) { /* storage blocked or bad JSON */ }
+                return null;
+            }
+            function write(analytics) {
+                var c = { v: VERSION, analytics: !!analytics, ts: Date.now() };
+                try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* storage blocked */ }
+                return c;
+            }
+            function loadGa() {
+                if (window.bfGaLoaded) return;
+                window.bfGaLoaded = true;
+                gtag('consent', 'update', {analytics_storage: 'granted'});
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', ID);
+            }
+            window.bfConsent = { id: ID, key: KEY, read: read, write: write, loadGa: loadGa };
+            var c = read();
+            if (c && c.analytics) loadGa();
+        })();
     </script>
+
     <title>Privacy policy — Bamboo Flags</title>
     <meta name="description" content="How Bamboo Flags collects, uses and protects personal data.">
         <!-- Open Graph -->
@@ -29,6 +59,10 @@
     <meta name="twitter:image" content="https://bambooflags.com/og-image.png">
     <!-- Canonical -->
     <link rel="canonical" href="https://bambooflags.com/privacy.html">
+    <link rel="alternate" hreflang="en" href="https://bambooflags.com/privacy.html">
+    <link rel="alternate" hreflang="de" href="https://bambooflags.com/de/privacy.html">
+    <link rel="alternate" hreflang="it" href="https://bambooflags.com/it/privacy.html">
+    <link rel="alternate" hreflang="x-default" href="https://bambooflags.com/privacy.html">
     <!-- Structured Data -->
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bamboo Flags","url":"https://bambooflags.com","description":"Automation & AI Solutions for Growing Businesses","sameAs":[]}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,8 +141,8 @@
             <a href="index.html#approach" class="nav-link">Approach</a>
             <a href="blog.html" class="nav-link" >Blog</a>
             <a href="about.html" class="nav-link" >About</a>
-            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="./" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s43"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t43"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s43)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t43)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="de/" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="it/" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
-            <a href="index.html#book" class="btn btn-primary">Book a free call</a>
+            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="privacy.html" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s43"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t43"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s43)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t43)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="de/privacy.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="it/privacy.html" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
+            <a href="index.html#book" class="btn btn-primary" data-track="cta" data-track-label="book_call" data-track-location="header">Book a free call</a>
         </nav>
 
         <!-- Mobile toggle (<900px) -->
@@ -126,8 +160,8 @@
         <a href="blog.html" class="py-3 text-[17px] text-ink no-underline" >Blog</a>
         <a href="about.html" class="py-3 text-[17px] text-ink no-underline" >About</a>
         <div class="my-2.5 h-px bg-line"></div>
-        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="./" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s44"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t44"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s44)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t44)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="de/" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="it/" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
-        <a href="index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full">Book a free 45-minute call</a>
+        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="privacy.html" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s44"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t44"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s44)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t44)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="de/privacy.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="it/privacy.html" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
+        <a href="index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full" data-track="cta" data-track-label="book_call" data-track-location="mobile_menu">Book a free 45-minute call</a>
     </nav>
 
     <div class="rule-fade"></div>
@@ -141,7 +175,7 @@
 <div class="mx-auto max-w-page px-gutter pb-[clamp(72px,10vw,128px)] pt-[clamp(40px,6vw,72px)]">
     <div class="flex flex-col gap-[18px] pb-[clamp(32px,5vw,56px)]">
         <h1 class="m-0 text-h1 font-medium">Privacy policy</h1>
-        <p class="m-0 text-[14px] text-ink-subtle">Last updated: [date] · <span class="tag tag-neutral">Legal text to be supplied</span></p>
+        <p class="m-0 text-[14px] text-ink-subtle">Last updated: 15 December 2026 · <span class="tag tag-neutral">Legal text to be supplied</span></p>
     </div>
     <div class="flex flex-wrap items-start gap-[clamp(32px,6vw,96px)]">
         <nav aria-label="Sections" class="flex max-w-[280px] flex-[1_1_220px] flex-col min-[760px]:sticky min-[760px]:top-6">
@@ -152,7 +186,7 @@
             <a href="#s4" class="flex gap-3 border-t border-line py-[9px] text-[14px] text-ink-muted no-underline hover:text-accent-ink"><span class="tnum text-accent">04</span>Booking and third parties</a>
             <a href="#s5" class="flex gap-3 border-t border-line py-[9px] text-[14px] text-ink-muted no-underline hover:text-accent-ink"><span class="tnum text-accent">05</span>How long we keep it</a>
             <a href="#s6" class="flex gap-3 border-t border-line py-[9px] text-[14px] text-ink-muted no-underline hover:text-accent-ink"><span class="tnum text-accent">06</span>Your rights</a>
-            <a href="#s7" class="flex gap-3 border-t border-line py-[9px] text-[14px] text-ink-muted no-underline hover:text-accent-ink"><span class="tnum text-accent">07</span>Cookies</a>
+            <a href="#cookies" class="flex gap-3 border-t border-line py-[9px] text-[14px] text-ink-muted no-underline hover:text-accent-ink"><span class="tnum text-accent">07</span>Cookies and analytics</a>
             <a href="#s8" class="flex gap-3 border-t border-line py-[9px] text-[14px] text-ink-muted no-underline hover:text-accent-ink"><span class="tnum text-accent">08</span>Changes to this policy</a>
         </nav>
         <article class="min-w-0 max-w-[68ch] flex-[3_1_480px] text-body leading-[1.7]">
@@ -180,9 +214,9 @@
             <h2 id="s6-h" class="m-0 mb-2.5 flex gap-3 text-[22px] font-medium tracking-[-0.01em]"><span class="tnum text-accent-ink">06</span>Your rights</h2>
             <div class="flex flex-col gap-[1em] text-ink-muted"><p class="m-0">[Placeholder — final legal wording to be supplied and reviewed by the business. This block shows length and rhythm only.]</p></div>
         </section>
-        <section id="s7" class="scroll-mt-6 pb-8" aria-labelledby="s7-h">
-            <h2 id="s7-h" class="m-0 mb-2.5 flex gap-3 text-[22px] font-medium tracking-[-0.01em]"><span class="tnum text-accent-ink">07</span>Cookies</h2>
-            <div class="flex flex-col gap-[1em] text-ink-muted"><p class="m-0">[Placeholder — final legal wording to be supplied and reviewed by the business. This block shows length and rhythm only.]</p></div>
+        <section id="cookies" class="scroll-mt-6 pb-8" aria-labelledby="cookies-h">
+            <h2 id="cookies-h" class="m-0 mb-2.5 flex gap-3 text-[22px] font-medium tracking-[-0.01em]"><span class="tnum text-accent-ink">07</span>Cookies and analytics</h2>
+            <div class="flex flex-col gap-[1em] text-ink-muted"><p class="m-0">On your first visit a banner asks for your choice. You have three options: <strong>Accept all</strong> (analytics on), <strong>Reject non-essential</strong> (only what is necessary) and <strong>Manage preferences</strong> (choose each category yourself, then save).</p><p class="m-0"><strong>Necessary.</strong> Always on. We store only your choice, in your browser's local storage under the key <code>bambooflags-consent</code>: whether analytics is allowed, a version number and the date of the choice. It is not a cookie and it is not sent to us or to anyone else. We ask again after 12 months.</p><p class="m-0"><strong>Analytics (only with your consent).</strong> We use Google Analytics 4, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, to count visits and see which pages help: page views, clicks on buttons and links, how far an article is read, language switches and similar events. We never send names, e-mail addresses, phone numbers or form contents. Google Analytics 4 does not log or store IP addresses; Google uses them only shortened (truncated). Advertising signals and ad personalisation stay off. Google Analytics sets the cookies <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>, which last up to 2 years. Data can be processed by Google LLC in the USA; Google LLC is certified under the EU-US Data Privacy Framework. Legal basis: your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG).</p><p class="m-0"><strong>Nothing loads before a yes.</strong> Until you allow analytics, this website does not load Google Analytics and sends nothing to it.</p><p class="m-0"><strong>Changing your choice.</strong> Use the "Cookie preferences" link at the bottom of every page. You can withdraw your consent at any time with effect for the future. When you withdraw it, we delete the Google Analytics cookies from your browser.</p></div>
         </section>
         <section id="s8" class="scroll-mt-6 pb-8" aria-labelledby="s8-h">
             <h2 id="s8-h" class="m-0 mb-2.5 flex gap-3 text-[22px] font-medium tracking-[-0.01em]"><span class="tnum text-accent-ink">08</span>Changes to this policy</h2>
@@ -222,10 +256,38 @@
     <div class="rule-fade"></div>
     <div class="flex flex-wrap justify-between gap-3 text-meta text-ink-subtle">
         <span>© 2026 Bamboo Flags</span>
+        <span class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="privacy.html" class="text-ink-subtle no-underline hover:text-accent-ink">Privacy policy</a>
+            <a href="privacy.html#cookies" class="text-ink-subtle no-underline hover:text-accent-ink" data-consent-reset>Cookie preferences</a>
+        </span>
     </div>
 </footer>
 
 
+<div id="bf-consent" class="consent" role="dialog" aria-modal="false" aria-labelledby="bf-consent-title" aria-describedby="bf-consent-text" tabindex="-1" hidden data-consent>
+    <h2 id="bf-consent-title" class="consent-title">Cookies and visit statistics</h2>
+    <p id="bf-consent-text" class="consent-text">With your consent we measure anonymous visit statistics with Google Analytics, to see which pages help. Nothing is measured without a yes. Details in our <a class="link-bf" href="privacy.html">privacy policy</a>.</p>
+    <div id="bf-consent-prefs" class="consent-prefs" hidden data-consent-prefs>
+        <div class="consent-row">
+            <span class="consent-row-label"><span id="bf-consent-nec" class="consent-row-title">Necessary</span><span class="consent-row-text">Always on. Stores only this cookie choice, in your browser.</span></span>
+            <input type="checkbox" role="switch" class="consent-switch" checked disabled aria-checked="true" aria-labelledby="bf-consent-nec">
+        </div>
+        <div class="consent-row">
+            <label for="bf-consent-analytics" class="consent-row-label"><span class="consent-row-title">Analytics</span><span class="consent-row-text">Google Analytics, anonymous visit statistics.</span></label>
+            <input id="bf-consent-analytics" type="checkbox" role="switch" class="consent-switch" aria-checked="false" data-consent-analytics>
+        </div>
+    </div>
+    <div class="consent-actions">
+        <button type="button" class="btn btn-primary consent-btn" hidden data-consent-save>Save choices</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-accept>Accept all</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-reject>Reject non-essential</button>
+        <button type="button" class="btn btn-primary consent-btn" aria-expanded="false" aria-controls="bf-consent-prefs" data-consent-manage>Manage preferences</button>
+    </div>
+</div>
+
+
+<script src="js/consent.js" defer></script>
+<script src="js/track.js" defer></script>
 <script src="js/site.js" defer></script>
 
 </body>
