@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [Windows Server 2016 end of support: what to do before 12 January](https://bambooflags.com/blog/windows-server-2016-end-of-support.html): Windows Server 2016 and Windows 10 Enterprise LTSC 2021 get their last free security update on 12 January 2027. How to check your systems and what to choose.
 - [Microsoft 365 outages in December: set up alerts and a fallback](https://bambooflags.com/blog/microsoft-365-outage-alerts-december.html): Microsoft had an 11-hour Azure outage on 13 December and a Microsoft 365 outage in Europe on 14 December. How to get the alerts and keep working next time.
 - [WhatsApp Scam Alert: what it checks and how to turn it on](https://bambooflags.com/blog/whatsapp-scam-alert.html): WhatsApp started to roll out Scam Alert on 8 December 2026. It checks messages from unknown senders on the phone. What it does, its limits, what to set up.
 - [AI agents at work: checking their output costs time, EY finds](https://bambooflags.com/blog/ai-agents-checking-work-ey-survey.html): EY's 2026 study of 21,500 employees: 75% of the most confident AI users say overseeing AI agents takes more effort than doing the work. What to change.
