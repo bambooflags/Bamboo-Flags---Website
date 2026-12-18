@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [Exchange Online blocks SMTP Basic Auth: what to check now](https://bambooflags.com/blog/exchange-online-smtp-basic-auth-block.html): Exchange Online stops SMTP AUTH with Basic authentication from late January 2027. How to find scanners and apps that will stop sending mail, and what to use.
 - [Classic Outlook support extended to 2035: what to check now](https://bambooflags.com/blog/classic-outlook-support-2035.html): Microsoft will support classic Outlook for Windows until at least 2035 and cancelled the automatic switch of March 2027. What changes and what to check.
 - [Windows Server 2016 end of support: what to do before 12 January](https://bambooflags.com/blog/windows-server-2016-end-of-support.html): Windows Server 2016 and Windows 10 Enterprise LTSC 2021 get their last free security update on 12 January 2027. How to check your systems and what to choose.
 - [Microsoft 365 outages in December: set up alerts and a fallback](https://bambooflags.com/blog/microsoft-365-outage-alerts-december.html): Microsoft had an 11-hour Azure outage on 13 December and a Microsoft 365 outage in Europe on 14 December. How to get the alerts and keep working next time.
