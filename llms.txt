@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [SIM swap protection: how to lock your business phone number](https://bambooflags.com/blog/sim-swap-protection-business-phone.html): US mobile carriers must now offer a free lock against SIM swap fraud, but you may have to turn it on. How to lock a business number and what it does not stop.
 - [WP Rocket vulnerability: how to check your WordPress site](https://bambooflags.com/blog/wp-rocket-vulnerability-wordpress.html): Attackers use a critical flaw in WP Rocket, a paid WordPress speed plugin that does not update itself. How to check your version, fix it and look for damage.
 - [Windows 11 update stuck at 99%: how to fix error 0x800f081f](https://bambooflags.com/blog/windows-11-december-update-fails-99-percent.html): The December 2026 Windows 11 update KB5135566 fails on some PCs with error 0x800f081f. How to check each computer, and the repair that keeps your files.
 - [Cloud spending limits: how to cap a runaway bill](https://bambooflags.com/blog/cloud-spending-limits-cloudflare-aws.html): Cloudflare and AWS now let small accounts set a hard spending limit that pauses a service. What each limit covers, what it does not stop, and what to set.
