@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [Claude Desktop device check: what to do on work computers](https://bambooflags.com/blog/claude-desktop-device-check.html): Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.
 - [AI usage limits: what a paid AI plan gives your business](https://bambooflags.com/blog/ai-usage-limits-business-plans.html): Italy is investigating how Google explains the usage limits of its paid Gemini plans. What Gemini, ChatGPT and Claude include, and when extra charges start.
 - [UserWay widget hack: what to check on your website](https://bambooflags.com/blog/userway-widget-hack-card-skimmer.html): Attackers put a card skimmer in the UserWay accessibility widget on 17 December 2026. The widget is now coming back on. What to check on your site and checkout.
 - [SIM swap protection: how to lock your business phone number](https://bambooflags.com/blog/sim-swap-protection-business-phone.html): US mobile carriers must now offer a free lock against SIM swap fraud, but you may have to turn it on. How to lock a business number and what it does not stop.

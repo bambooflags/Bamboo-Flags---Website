@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-lang-neutral>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#161826">
+    <!-- Consent Mode v2 (basic): everything denied by default. gtag.js is only
+         requested after the visitor says yes to analytics (js/consent.js). -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+        (function () {
+            var ID = 'G-Q69WG47KQK', KEY = 'bambooflags-consent', VERSION = 1, MAX_AGE = 365 * 24 * 3600 * 1000;
+            // Stored choice, or null when there is none, it is older than 12 months or from an older version.
+            function read() {
+                try {
+                    var c = JSON.parse(localStorage.getItem(KEY));
+                    if (c && c.v >= VERSION && typeof c.ts === 'number' && Date.now() - c.ts < MAX_AGE) return c;
+                } catch (e) { /* storage blocked or bad JSON */ }
+                return null;
+            }
+            function write(analytics) {
+                var c = { v: VERSION, analytics: !!analytics, ts: Date.now() };
+                try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) { /* storage blocked */ }
+                return c;
+            }
+            function loadGa() {
+                if (window.bfGaLoaded) return;
+                window.bfGaLoaded = true;
+                gtag('consent', 'update', {analytics_storage: 'granted'});
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', ID);
+            }
+            window.bfConsent = { id: ID, key: KEY, read: read, write: write, loadGa: loadGa };
+            var c = read();
+            if (c && c.analytics) loadGa();
+        })();
+    </script>
+
+    <title>Claude Desktop device check: what to do on work computers — Bamboo Flags</title>
+    <meta name="description" content="Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.">
+        <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Claude Desktop device check: what to do on work computers — Bamboo Flags">
+    <meta property="og:description" content="Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.">
+    <meta property="og:url" content="https://bambooflags.com/blog/claude-desktop-device-check.html">
+    <meta property="og:image" content="https://bambooflags.com/og-image.png">
+    <meta property="og:site_name" content="Bamboo Flags">
+    <meta property="article:published_time" content="2026-12-29">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Desktop device check: what to do on work computers — Bamboo Flags">
+    <meta name="twitter:description" content="Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.">
+    <meta name="twitter:image" content="https://bambooflags.com/og-image.png">
+    <!-- Canonical -->
+    <link rel="canonical" href="https://bambooflags.com/blog/claude-desktop-device-check.html">
+    <!-- Structured Data -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bamboo Flags","url":"https://bambooflags.com","description":"Automation & AI Solutions for Growing Businesses","sameAs":[]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude Desktop device check: what to do on work computers — Bamboo Flags","description":"Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.","datePublished":"2026-12-29","author":{"@type":"Organization","name":"Bamboo Flags"},"publisher":{"@type":"Organization","name":"Bamboo Flags"},"url":"https://bambooflags.com/blog/claude-desktop-device-check.html"}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: {
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                colors: {
+                    bg: 'var(--bf-bg)', surface: 'var(--bf-surface)', 'surface-2': 'var(--bf-surface-2)',
+                    ink: { DEFAULT: 'var(--bf-ink)', muted: 'var(--bf-ink-muted)', subtle: 'var(--bf-ink-subtle)' },
+                    line: { DEFAULT: 'var(--bf-line)', strong: 'var(--bf-line-strong)' },
+                    accent: { DEFAULT: 'var(--bf-accent)', ink: 'var(--bf-accent-ink)', tint: 'var(--bf-accent-tint)', line: 'var(--bf-accent-line)' },
+                    section: { DEFAULT: '#262a60', glow: '#353b80' }
+                },
+                fontSize: {
+                    display: ['clamp(44px,8.6vw,112px)', { lineHeight: '1', letterSpacing: '-0.04em' }],
+                    h1: ['clamp(40px,6vw,72px)', { lineHeight: '1.02', letterSpacing: '-0.035em' }],
+                    h2: ['clamp(30px,4vw,48px)', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+                    h3: ['clamp(22px,2.6vw,36px)', { lineHeight: '1.2', letterSpacing: '-0.02em' }],
+                    lead: ['19px', '1.6'], article: ['18px', '1.7'], body: ['17px', '1.6'],
+                    small: ['15px', '1.55'], meta: ['13px', '1.5'], kicker: ['12px', { lineHeight: '1.4', letterSpacing: '0.08em' }]
+                },
+                borderRadius: { sm: '4px', md: '8px', lg: '14px' },
+                maxWidth: { page: '1280px', measure: '720px' },
+                spacing: { gutter: 'clamp(20px,5vw,72px)', section: 'clamp(64px,9vw,112px)' },
+                boxShadow: {
+                    sm: '0 0 0 1px #3f424d',
+                    md: '0 0 0 1px #595d6c, 0 6px 18px rgba(0,0,0,.55)',
+                    lg: '0 0 0 1px #9397ab, 0 16px 40px rgba(0,0,0,.65)'
+                }
+            } }
+        }
+    </script>
+    <link rel="stylesheet" href="../css/site.css">
+    
+</head>
+<body class="bg-page-flat min-h-screen font-sans text-ink">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn btn-secondary bg-bg">Skip to content</a>
+<header class="relative z-40 mx-auto max-w-page px-gutter">
+    <div class="flex h-[68px] items-center gap-8">
+        <a href="../index.html" class="flex items-center gap-2.5 text-[16px] font-medium tracking-[-0.01em] text-ink no-underline">
+            <span class="flex flex-col gap-0.5" aria-hidden="true"><span class="h-1.5 w-[3px] bg-accent"></span><span class="h-1.5 w-[3px] bg-accent"></span><span class="h-1.5 w-[3px] bg-accent"></span></span>
+            Bamboo Flags
+        </a>
+
+        <!-- Desktop nav (≥900px) -->
+        <nav aria-label="Main" class="ml-auto hidden items-center gap-7 text-[14px] min-[900px]:flex">
+            <div class="relative" data-dropdown>
+                <button type="button" class="nav-link flex items-center gap-1 py-1.5" aria-expanded="false" aria-haspopup="true" aria-controls="services-menu" data-dropdown-trigger >
+                    Services
+                    <svg class="caret" width="12" height="12" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg>
+                </button>
+                <div id="services-menu" class="absolute -left-5 top-[calc(100%+12px)] hidden w-[380px] flex-col rounded-lg border border-line bg-surface p-2 shadow-lg" data-dropdown-panel>
+                    <a href="../web-development.html" class="grid grid-cols-[28px_1fr] gap-x-2 gap-y-0.5 rounded-md p-3 text-ink no-underline hover:bg-surface-2">
+                        <span class="tnum pt-0.5 text-[12px] text-accent">01</span><span class="text-[15px]">Web Development</span>
+                        <span></span><span class="text-[13px] leading-[1.45] text-ink-subtle">Sites and internal tools that plug into how you work.</span>
+                    </a>
+                    <a href="../process-optimization.html" class="grid grid-cols-[28px_1fr] gap-x-2 gap-y-0.5 rounded-md p-3 text-ink no-underline hover:bg-surface-2">
+                        <span class="tnum pt-0.5 text-[12px] text-accent">02</span><span class="text-[15px]">Process Optimization</span>
+                        <span></span><span class="text-[13px] leading-[1.45] text-ink-subtle">Map the workflow, remove the waste.</span>
+                    </a>
+                    <a href="../automation.html" class="grid grid-cols-[28px_1fr] gap-x-2 gap-y-0.5 rounded-md p-3 text-ink no-underline hover:bg-surface-2">
+                        <span class="tnum pt-0.5 text-[12px] text-accent">03</span><span class="text-[15px]">Automation Services</span>
+                        <span></span><span class="text-[13px] leading-[1.45] text-ink-subtle">Hand repetitive tasks to reliable systems.</span>
+                    </a>
+                    <a href="../ai-solutions.html" class="grid grid-cols-[28px_1fr] gap-x-2 gap-y-0.5 rounded-md p-3 text-ink no-underline hover:bg-surface-2">
+                        <span class="tnum pt-0.5 text-[12px] text-accent">04</span><span class="text-[15px]">AI Solutions</span>
+                        <span></span><span class="text-[13px] leading-[1.45] text-ink-subtle">Practical AI where it earns its place.</span>
+                    </a>
+                </div>
+            </div>
+            <a href="../index.html#approach" class="nav-link">Approach</a>
+            <a href="../blog.html" class="nav-link" aria-current="page">Blog</a>
+            <a href="../about.html" class="nav-link" >About</a>
+            <div role="group" aria-label="Language" class="flex items-center gap-1"><a href="../blog.html" hreflang="en" lang="en" title="English" class="lang-flag" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s51"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t51"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s51)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t51)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span class="sr-only">English</span></a><a href="../de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span class="sr-only">Deutsch</span></a><a href="../it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span class="sr-only">Italiano</span></a></div>
+            <a href="../index.html#book" class="btn btn-primary" data-track="cta" data-track-label="book_call" data-track-location="header">Book a free call</a>
+        </nav>
+
+        <!-- Mobile toggle (<900px) -->
+        <button type="button" class="btn btn-secondary ml-auto min-h-[44px] min-w-[44px] min-[900px]:hidden" aria-expanded="false" aria-controls="mnav" data-nav-toggle data-label-open="Menu" data-label-close="Close">Menu</button>
+    </div>
+
+    <nav id="mnav" aria-label="Main" class="hidden flex-col border-t border-line pb-5 pt-2 min-[900px]:!hidden" data-nav-panel>
+        <span class="label-caps pb-1.5 pt-3.5 text-ink-subtle">Services</span>
+        <a href="../web-development.html" class="flex gap-3 py-3 text-[17px] text-ink no-underline"><span class="tnum pt-[3px] text-[13px] text-accent">01</span>Web Development</a>
+        <a href="../process-optimization.html" class="flex gap-3 py-3 text-[17px] text-ink no-underline"><span class="tnum pt-[3px] text-[13px] text-accent">02</span>Process Optimization</a>
+        <a href="../automation.html" class="flex gap-3 py-3 text-[17px] text-ink no-underline"><span class="tnum pt-[3px] text-[13px] text-accent">03</span>Automation Services</a>
+        <a href="../ai-solutions.html" class="flex gap-3 py-3 text-[17px] text-ink no-underline"><span class="tnum pt-[3px] text-[13px] text-accent">04</span>AI Solutions</a>
+        <div class="my-2.5 h-px bg-line"></div>
+        <a href="../index.html#approach" class="py-3 text-[17px] text-ink no-underline">Approach</a>
+        <a href="../blog.html" class="py-3 text-[17px] text-ink no-underline" aria-current="page">Blog</a>
+        <a href="../about.html" class="py-3 text-[17px] text-ink no-underline" >About</a>
+        <div class="my-2.5 h-px bg-line"></div>
+        <div role="group" aria-label="Language" class="flex flex-wrap gap-2 py-2"><a href="../blog.html" hreflang="en" lang="en" title="English" class="lang-flag lang-flag-row" data-lang="en" aria-current="true"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 60 30"><clipPath id="uk-s52"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t52"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s52)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t52)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="../de/blog.html" hreflang="de" lang="de" title="Deutsch" class="lang-flag lang-flag-row" data-lang="de"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect y="1" width="5" height="2" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="../it/blog.html" hreflang="it" lang="it" title="Italiano" class="lang-flag lang-flag-row" data-lang="it"><svg width="22" height="15" class="block rounded-[2px]" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice" viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg><span>Italiano</span></a></div>
+        <a href="../index.html#book" class="btn btn-primary mt-3 min-h-[44px] w-full" data-track="cta" data-track-label="book_call" data-track-location="mobile_menu">Book a free 45-minute call</a>
+    </nav>
+
+    <div class="rule-fade"></div>
+    <div class="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3 label-caps text-ink-subtle">
+        <span>Custom automation &amp; AI for growing businesses</span><span>Discover · Design · Deliver · Drive</span>
+    </div>
+</header>
+
+
+<main id="main">
+<div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+<article data-article="claude-desktop-device-check" class="mx-auto max-w-page px-gutter pb-[clamp(56px,8vw,96px)] pt-[clamp(32px,5vw,56px)]">
+    <header class="mx-auto flex max-w-measure flex-col gap-[18px] border-b border-line pb-[clamp(28px,4vw,40px)]">
+        <nav aria-label="Breadcrumb" class="flex gap-2 text-meta text-ink-subtle"><a href="../blog.html" class="text-ink-muted no-underline hover:text-accent-ink">Blog</a><span aria-hidden="true">/</span><span>AI</span></nav>
+        <h1 class="m-0 text-[clamp(34px,5vw,56px)] font-medium leading-[1.08] tracking-[-0.03em]">Claude Desktop device check: what to do on work computers</h1>
+        <p class="m-0 text-[clamp(18px,1.8vw,21px)] leading-[1.5] text-ink-muted">Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-ink-subtle"><span>Bamboo Flags</span><time datetime="2026-12-29">29 Dec 2026</time><span>4 min read</span></div>
+    </header>
+    <div data-article-body class="prose-bf mx-auto max-w-measure pt-[clamp(28px,4vw,40px)]">
+<p>From 15 to 27 December 2026, Claude Desktop collected technical details about some users&#39; computers in a test that was not announced. Anthropic, the company that makes Claude, has now <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">turned the test off and is deleting the data</a>.</p>
+<p>Anthropic says that the test never ran on Team or Enterprise accounts. It could run on a personal account on a work computer. If your employees use Claude with their own accounts, check those computers.</p>
+<h2>What the device check collected</h2>
+<p>Anthropic says that the purpose was to find people who create fake accounts in bulk and resell them. The test reached fewer than 10% of the Free, Pro, Max and Ultra accounts that used the app. The data included:</p>
+<ul>
+<li>machine IDs, hardware serial numbers and keys from the security chip, scrambled before they were sent, with one exception</li>
+<li>processor, memory, graphics card and disk model</li>
+<li>system version, disk encryption status and antivirus status</li>
+<li>connection type, including the use of a VPN or proxy</li>
+<li>time zone, language and country</li>
+<li>whether the computer was accessed remotely, or managed by an employer or school</li>
+</ul>
+<p>Anthropic says that the test did not read chats, documents or typed text, and that it could not control the computer.</p>
+<p>The company&#39;s <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a> says that it collects device information and identifiers, and that it uses personal data to prevent fraud. It does not name antivirus or disk encryption status.</p>
+<h2>How the check became public</h2>
+<p>Outside developers found the module, called Umber Finch, and published <a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" target="_blank" rel="noopener">a technical report in Chinese</a>, dated 25 December. In an offline run on Windows, it made 153 system queries and produced a report with 136 fields. The authors say that this is not the same as what Claude sent from real computers. They saw no query that read chat text or the content of typing.</p>
+<p>The report also says that the app could count keyboard and mouse actions for five seconds. Anthropic&#39;s list does not mention these counts.</p>
+<p>Anthropic admits that the code &quot;was broader than the test required, and could have allowed for access to data that we did not collect&quot;. One of its engineers, Addy Osmani, <a href="https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/" target="_blank" rel="noopener">apologized</a> for the data collection and for the lack of public information.</p>
+<h2>What is still not known</h2>
+<p>Anthropic does not give the number of accounts, and its page does not offer a way to find out if yours was included. Some data can stay where the law requires it, but the page does not say which data.</p>
+<p>A file named Umber Finch on a computer is not proof. Anthropic says that the app created it before it collected anything.</p>
+<p>The iPhone and Android apps contained code for a similar test. That test is also off, and future app updates will remove the code.</p>
+<h2>Which version of Claude Desktop removes the code</h2>
+<p>The test is off for all users, but older versions still contain the code. The first version without it depends on the release channel, the setting that decides how early you get updates:</p>
+<ul>
+<li>Stable, the default: 20.3155.2</li>
+<li>Latest: 20.9373.0</li>
+<li>Staggered: 19.39161.8</li>
+</ul>
+<p>The app updates itself, except on Linux and on computers where your IT team manages updates. To update now, <a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener">select Check for Updates</a> in the Claude menu on a Mac, or in the Help menu on Windows.</p>
+<h2>Why personal AI accounts at work are a risk</h2>
+<p>With a Team or Enterprise plan, <a href="https://privacy.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller" target="_blank" rel="noopener">your business is the controller</a> of the data that your team submits. Anthropic processes it on your instructions, and does not use it to train models unless you join a special program.</p>
+<p>A personal account belongs to the employee. Your business does not control the account or the work chats in it, even after the person leaves. Ask the same question about every AI app that your team uses, not only Claude.</p>
+<p>Business plans have limits and extra charges of their own. Our article on <a href="ai-usage-limits-business-plans.html">AI usage limits</a> compares Claude, ChatGPT and Gemini.</p>
+<section class="todo-card" aria-labelledby="todo"><h2 id="todo">What to do this week</h2>
+<ol class="todo-list"><li><span class="todo-num">01</span><span class="todo-body"><strong class="todo-action">Ask your team who uses Claude Desktop for work, and with which account.</strong><span class="todo-detail">Include people who work on their own laptop.</span></span></li><li><span class="todo-num">02</span><span class="todo-body"><strong class="todo-action">Update the app on each computer.</strong><span class="todo-detail">Compare the version number with the list above.</span></span></li><li><span class="todo-num">03</span><span class="todo-body"><strong class="todo-action">Move work from personal accounts to a business plan.</strong><span class="todo-detail">If you do not want to pay for one, decide which information must stay out of personal accounts.</span></span></li><li><span class="todo-num">04</span><span class="todo-body"><strong class="todo-action">Block personal accounts on computers that you manage.</strong><span class="todo-detail">Your IT person can <a href="https://support.claude.com/en/articles/12622667-enterprise-configuration" target="_blank" rel="noopener">set a policy</a> that accepts only accounts from your organization.</span></span></li><li><span class="todo-num">05</span><span class="todo-body"><strong class="todo-action">Write down which work computers used a personal account from 15 to 27 December.</strong><span class="todo-detail">If you have a data protection adviser, send them the list and Anthropic&#39;s page.</span></span></li><li><span class="todo-num">06</span><span class="todo-body"><strong class="todo-action">Make a short list of approved AI apps.</strong><span class="todo-detail">Ask each supplier what its desktop app collects, and how it announces changes.</span></span></li></ol>
+</section>
+    </div>
+
+    <footer class="mx-auto flex max-w-measure flex-col gap-3.5 pt-[clamp(32px,5vw,48px)]">
+        <h2 class="label-caps m-0 font-normal text-ink-subtle">Sources</h2>
+        <ol class="m-0 list-decimal pl-[1.4em] text-small leading-[1.6] text-ink-muted marker:text-ink-subtle"><li><a class="link-bf" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener">turned the test off and is deleting the data</a> <span class="text-ink-subtle">· support.claude.com</span></li><li><a class="link-bf" href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">privacy policy</a> <span class="text-ink-subtle">· anthropic.com</span></li><li><a class="link-bf" href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" target="_blank" rel="noopener">a technical report in Chinese</a> <span class="text-ink-subtle">· github.com</span></li><li><a class="link-bf" href="https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/" target="_blank" rel="noopener">apologized</a> <span class="text-ink-subtle">· bleepingcomputer.com</span></li><li><a class="link-bf" href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener">select Check for Updates</a> <span class="text-ink-subtle">· support.claude.com</span></li><li><a class="link-bf" href="https://privacy.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller" target="_blank" rel="noopener">your business is the controller</a> <span class="text-ink-subtle">· privacy.claude.com</span></li><li><a class="link-bf" href="https://support.claude.com/en/articles/12622667-enterprise-configuration" target="_blank" rel="noopener">set a policy</a> <span class="text-ink-subtle">· support.claude.com</span></li></ol>
+    </footer>
+</article>
+
+<section aria-labelledby="h-cta" class="fill-section ">
+    <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-12 gap-y-6 px-gutter py-[clamp(56px,8vw,96px)]">
+        <div class="flex flex-[1_1_360px] flex-col gap-3">
+            <h2 id="h-cta" class="m-0 text-[clamp(28px,3.6vw,44px)] font-medium leading-[1.08] tracking-[-0.025em] text-[#e9e9ed]">Found something worth fixing?</h2>
+            <p class="m-0 max-w-[34em] text-body text-[#e4e7f5]">Bring it to a free 45-minute call.</p>
+        </div>
+        <a href="../index.html#book" class="btn btn-band" data-track="cta" data-track-label="book_call" data-track-location="cta_band">Book a free 45-minute call</a>
+    </div>
+</section>
+
+
+<section aria-labelledby="h-more" class="mx-auto max-w-page px-gutter pt-[clamp(48px,7vw,80px)]">
+    <h2 id="h-more" class="label-caps m-0 mb-2 font-normal text-ink-subtle">More from the blog</h2>
+    <div class="grid grid-cols-1 gap-x-8 min-[760px]:grid-cols-2">
+        <a href="ai-usage-limits-business-plans.html" data-select="related_article" data-select-id="ai-usage-limits-business-plans" class="flex flex-col gap-1.5 border-t border-line py-5 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe]"><span class="text-meta text-ink-subtle">AI · 4 min read</span><span class="text-[20px] font-medium leading-[1.3] tracking-[-0.01em]">AI usage limits: what a paid AI plan gives your business</span></a>
+        <a href="ai-agents-checking-work-ey-survey.html" data-select="related_article" data-select-id="ai-agents-checking-work-ey-survey" class="flex flex-col gap-1.5 border-t border-line py-5 text-ink no-underline transition-colors duration-200 hover:text-[#e7e5fe]"><span class="text-meta text-ink-subtle">AI · 3 min read</span><span class="text-[20px] font-medium leading-[1.3] tracking-[-0.01em]">AI agents at work: checking their output costs time, EY finds</span></a></div>
+</section>
+
+</main>
+
+<footer class="mx-auto flex max-w-page flex-col gap-12 px-gutter pb-8 pt-[clamp(48px,6vw,72px)] text-ink">
+    <div class="flex flex-wrap gap-x-16 gap-y-10">
+        <div class="flex flex-[2_1_260px] flex-col gap-3.5">
+            <span class="flex items-center gap-2.5 text-[16px] font-medium">
+                <span aria-hidden="true" class="flex flex-col gap-0.5"><span class="h-1.5 w-[3px] bg-accent"></span><span class="h-1.5 w-[3px] bg-accent"></span><span class="h-1.5 w-[3px] bg-accent"></span></span>
+                Bamboo Flags
+            </span>
+            <p class="m-0 max-w-[28em] text-[14px] leading-[1.6] text-ink-subtle">Custom automation and AI for growing businesses.</p>
+        </div>
+        <nav aria-label="Services" class="flex flex-[1_1_160px] flex-col gap-2.5 text-[14px]">
+            <span class="label-caps pb-1 text-ink-subtle">Services</span>
+            <a href="../web-development.html" class="text-ink-muted no-underline hover:text-accent-ink">Web Development</a>
+            <a href="../process-optimization.html" class="text-ink-muted no-underline hover:text-accent-ink">Process Optimization</a>
+            <a href="../automation.html" class="text-ink-muted no-underline hover:text-accent-ink">Automation Services</a>
+            <a href="../ai-solutions.html" class="text-ink-muted no-underline hover:text-accent-ink">AI Solutions</a>
+        </nav>
+        <nav aria-label="Company" class="flex flex-[1_1_160px] flex-col gap-2.5 text-[14px]">
+            <span class="label-caps pb-1 text-ink-subtle">Company</span>
+            <a href="../about.html" class="text-ink-muted no-underline hover:text-accent-ink">About</a>
+            <a href="../blog.html" class="text-ink-muted no-underline hover:text-accent-ink">Blog</a>
+            <a href="../careers.html" class="text-ink-muted no-underline hover:text-accent-ink">Careers</a>
+            <a href="../index.html#book" class="text-ink-muted no-underline hover:text-accent-ink">Book a call</a>
+        </nav>
+    </div>
+    <div class="rule-fade"></div>
+    <div class="flex flex-wrap justify-between gap-3 text-meta text-ink-subtle">
+        <span>© 2026 Bamboo Flags</span>
+        <span class="flex flex-wrap gap-x-5 gap-y-2">
+            <a href="../privacy.html" class="text-ink-subtle no-underline hover:text-accent-ink">Privacy policy</a>
+            <a href="../privacy.html#cookies" class="text-ink-subtle no-underline hover:text-accent-ink" data-consent-reset>Cookie preferences</a>
+        </span>
+    </div>
+</footer>
+
+
+<div id="bf-consent" class="consent" role="dialog" aria-modal="false" aria-labelledby="bf-consent-title" aria-describedby="bf-consent-text" tabindex="-1" hidden data-consent>
+    <h2 id="bf-consent-title" class="consent-title">Cookies and visit statistics</h2>
+    <p id="bf-consent-text" class="consent-text">With your consent we measure anonymous visit statistics with Google Analytics, to see which pages help. Nothing is measured without a yes. Details in our <a class="link-bf" href="../privacy.html">privacy policy</a>.</p>
+    <div id="bf-consent-prefs" class="consent-prefs" hidden data-consent-prefs>
+        <div class="consent-row">
+            <span class="consent-row-label"><span id="bf-consent-nec" class="consent-row-title">Necessary</span><span class="consent-row-text">Always on. Stores only this cookie choice, in your browser.</span></span>
+            <input type="checkbox" role="switch" class="consent-switch" checked disabled aria-checked="true" aria-labelledby="bf-consent-nec">
+        </div>
+        <div class="consent-row">
+            <label for="bf-consent-analytics" class="consent-row-label"><span class="consent-row-title">Analytics</span><span class="consent-row-text">Google Analytics, anonymous visit statistics.</span></label>
+            <input id="bf-consent-analytics" type="checkbox" role="switch" class="consent-switch" aria-checked="false" data-consent-analytics>
+        </div>
+    </div>
+    <div class="consent-actions">
+        <button type="button" class="btn btn-primary consent-btn" hidden data-consent-save>Save choices</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-accept>Accept all</button>
+        <button type="button" class="btn btn-primary consent-btn" data-consent-reject>Reject non-essential</button>
+        <button type="button" class="btn btn-primary consent-btn" aria-expanded="false" aria-controls="bf-consent-prefs" data-consent-manage>Manage preferences</button>
+    </div>
+</div>
+
+
+<script src="../js/consent.js" defer></script>
+<script src="../js/track.js" defer></script>
+<script src="../js/site.js" defer></script>
+
+</body>
+</html>
