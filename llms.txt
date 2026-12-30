@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [ConfusedTCP: what to check on your Linux server or website](https://bambooflags.com/blog/confusedtcp-linux-server-vulnerability.html): ConfusedTCP lets an attacker crash many Linux servers over the internet, with no password. Some systems have no fix yet. What to ask your hosting company.
 - [Claude Desktop device check: what to do on work computers](https://bambooflags.com/blog/claude-desktop-device-check.html): Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.
 - [AI usage limits: what a paid AI plan gives your business](https://bambooflags.com/blog/ai-usage-limits-business-plans.html): Italy is investigating how Google explains the usage limits of its paid Gemini plans. What Gemini, ChatGPT and Claude include, and when extra charges start.
 - [UserWay widget hack: what to check on your website](https://bambooflags.com/blog/userway-widget-hack-card-skimmer.html): Attackers put a card skimmer in the UserWay accessibility widget on 17 December 2026. The widget is now coming back on. What to check on your site and checkout.
