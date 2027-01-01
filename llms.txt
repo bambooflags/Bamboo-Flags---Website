@@ -15,6 +15,7 @@
 - [AI Solutions](https://bambooflags.com/ai-solutions.html): AI applied to specific tasks — reading documents, drafting replies, sorting requests — with people kept in the loop where it matters.
 
 ## Blog
+- [California SaaS sales tax: why software bills go up in 2027](https://bambooflags.com/blog/california-saas-sales-tax-software-subscriptions.html): From 1 January 2027, California and Colorado tax online software, including AI apps. What is taxed, when your bill changes and what to check on each invoice.
 - [Fake video call scam: no sound, then a malware update](https://bambooflags.com/blog/fake-video-call-scam-teams-zoom.html): A CEO saw his mentor on a Teams call with no sound, then installed a fake update. How the fake video call scam works, the warning signs and what to do.
 - [ConfusedTCP: what to check on your Linux server or website](https://bambooflags.com/blog/confusedtcp-linux-server-vulnerability.html): ConfusedTCP lets an attacker crash many Linux servers over the internet, with no password. Some systems have no fix yet. What to ask your hosting company.
 - [Claude Desktop device check: what to do on work computers](https://bambooflags.com/blog/claude-desktop-device-check.html): Anthropic ran a hidden device check in Claude Desktop from 15 to 27 December 2026. Team plans were excluded, personal plans were not. What to check at work.
